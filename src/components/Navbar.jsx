@@ -1,7 +1,8 @@
 // REACT
 import { useRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useState } from "react";
+import { useEffect } from "react";
 
 // GSAP
 import gsap from "gsap";
@@ -14,9 +15,39 @@ import WhiteLogo from '../assets/vectors/White-Logo.svg';
 
 export default function Navbar() {
     const navigate = useNavigate();
+    const location = useLocation();
     const navRef = useRef(null)
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+
+    const [navState, setNavState] = useState('top');
+
+    const isHome = location.pathname === '/';
+
+    useEffect(() => {
+        if (!isHome) {
+            setNavState('expanded');
+            return;
+        }
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+            const threshold = 4000;
+
+            if (currentScrollY === 0) {
+                setNavState('top');
+            } else if (currentScrollY > 0 && currentScrollY < threshold) {
+                setNavState('shrink');
+            } else {
+                setNavState('expanded');
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll();
+
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, [isHome]);
 
     // Toggle Menu
     const toggleMenu = () => {
@@ -33,9 +64,21 @@ export default function Navbar() {
         setIsMenuOpen(false);
     }
 
+    let navStyleClasses = "py-4 bg-background border-neutral-800 backdrop-blur-none"; // Default (top)
+    
+    if (isHome) {
+        if (navState === 'top') {
+            navStyleClasses = "py-4 bg-background border-b border-neutral-800 backdrop-blur-none";
+        } else if (navState === 'shrink') {
+            navStyleClasses = "py-0 bg-transparent border-b-0 border-neutral-800/0 backdrop-blur-2xl";
+        } else if (navState === 'expanded') {
+            navStyleClasses = "py-4 bg-background border-b border-neutral-800 backdrop-blur-none";
+        }
+    }
+
     return(
         <>
-            <nav ref={navRef} className="flex fixed w-full right-0 left-0 top-0 bg-background border-b border-neutral-800 font-plusJktSans px-4 py-4 justify-between items-center z-50">
+            <nav ref={navRef} className={`flex fixed w-full right-0 left-0 top-0 font-plusJktSans px-4 justify-between items-center z-50 transition-all duration-500 ease-in-out ${navStyleClasses}`}>
                 <div className="md:pl-2 flex gap-2 justify-center items-center">
                     <img src={WhiteLogo} className="w-12"/>
                     <h1>Napas Esok</h1>

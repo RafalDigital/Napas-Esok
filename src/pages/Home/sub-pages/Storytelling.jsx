@@ -1,457 +1,276 @@
-/* eslint-disable no-unused-vars */
-// REACT
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 
-// GSAP
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP)
 
-// ASSET
 import KalimantanMap from "../../../assets/vectors/KalimantanMap";
-import { Info } from "lucide-react";
-import { Stethoscope } from "lucide-react";
-import { School } from "lucide-react";
-import { Plane } from "lucide-react";
-import { PawPrint } from "lucide-react";
+import { ArrowDown } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import { MoveRight } from "lucide-react";
+import { Quote } from "lucide-react";
+import { Radar } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 
 export default function StoryTelling() {
   const mainContainer = useRef(null);
 
-  // Section 1
-  const firstText = splitTextByWord('Setiap napas adalah hak, bukan risiko');
+  const dampakText = splitTextByWord('Asap karhutla tidak berhenti di lokasi api. Ia terbawa angin, masuk ke paru-paru, membuat anak-anak sulit belajar, menunda penerbangan, dan menekan ekonomi warga. Satwa kehilangan rumah, hutan melepas karbon yang tersimpan puluhan tahun, dan kabut menyeberangi batas negara. Yang tampak sebagai langit abu-abu adalah kerugian yang kita tanggung bersama.');
 
-  // Saction 2
-  const section2Text1 = splitTextByWord('Berawal dari satu titik');
-  const section2Text2 = splitTextByWord('lahan gambut');
-
-  // Section 3
-  const section3Text1 = splitTextByWord('Bagaimana kalau kita bisa melihatnya sebelum terlambat?');
-  
-  
   useGSAP(() => {
 
-    // Responsive GSAP
     const matchMedia = gsap.matchMedia(mainContainer.current)
 
     matchMedia.add({
       isDesktop: "(min-width: 1024px)",
-      isTablet: "(min-width: 576px) and (max-width: 1023px)",
-      isMobile: "(max-width: 576px)"
+      isTablet: "(min-width: 768px) and (max-width: 1023px)",
+      isMobile: "(max-width: 767px)"
     }, (context) => {
-      const { isDesktop, isTablet, isMobile } = context.conditions
+      const { isDesktop, isTablet } = context.conditions
 
-      const mapSection2Scale = isDesktop ? 1.005 : isTablet ? 1.001 : 0.85
-      const mapSection3Scale = isDesktop ? 0.8 : isTablet ? 0.65 : 0.45
-      const mapSection3X = isDesktop ?  -300 : isTablet ? -190 : 0
-      const mapSection3Y = isMobile ? -170 : 0
-      const mapEndScale = isMobile ? 0.35 : 0.4
-      const mapEndY = isMobile ? -190 : -150
+      const mapHeroX = isDesktop ? '24vw' : isTablet ? '-5vw' : '-20vw'
+      const mapHeroY = isDesktop ? '0vh' : isTablet ? '-18vh' : '-18vh'
+      const mapHeroOpacity = 1
+      const mapStoryX = isDesktop ? '-21vw' : isTablet ? '-5vw' : '-20vw'
+      const mapStoryY = isDesktop ? '0vh' : isTablet ? '-18vh' : '-18vh'
+      const mapStoryScale = isDesktop ? 0.95 : isTablet ? 0.9 : 0.6
+      const mapIntroScale = isDesktop ? 1: isTablet ? 0.9 : 0.6
 
-    const introTl = gsap.timeline({
-      defaults: { ease: "none" }
-    });
+      gsap.set('.kalimantan-map path', { fill: 'rgba(255,255,255,0)', stroke: 'rgba(255,255,255,0.6)' })
 
-    introTl
-    .to({}, { duration: 0.2 })
-    .fromTo(
-      ".kalimantan-map",
-      { scale: isMobile ? 0.6 : 0.8, clipPath: "ellipse(0% 0% at 50% 50%)", opacity: 0, y: isMobile ? -150 : 0 },
-      { clipPath: "ellipse(75% 75% at 50% 50%)", opacity: 1, duration: 1.5 }
-    )
-    .from(".first-text", {
-      scale: 0.8,
-      y: isMobile ? 150 : 0,
-      duration: 1.2,
-      ease: "back.out(1.4)"
-    })
-    .fromTo(
-      ".word",
-      { opacity: 0, y: 15 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.4,
-        stagger: 0.08,
-        ease: "power2.out"
-      },
-      "<0.2"
-    )
-    .to('.text-section2', {
-      scrollTrigger: {
-          trigger: '.text-section2',
+      const introTl = gsap.timeline()
+
+      introTl
+        .from('.hero-glow', { opacity: 0, duration: 1.4 })
+        .from('.hero-item', {
+          opacity: 0,
+          y: 30,
+          duration: 0.8,
+          stagger: 0.12,
+          ease: "power3.out"
+        }, '<')
+        .fromTo('.kalimantan-map',
+          { x: mapHeroX, y: mapHeroY, opacity: 0, scale: 0.9 },
+          { opacity: mapHeroOpacity, scale: mapIntroScale, duration: 1.2 },
+          '<0.3'
+        )
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.story-stage',
+          start: 'top top',
+          end: '+=4000',
           pin: true,
-          // markers: true,
-          end: 'bottom bottom'
-        } 
-    })
-    
+          scrub: 1,
+          invalidateOnRefresh: true,
+          onLeaveBack: () => {
+            gsap.set('.kalimantan-map', { opacity: mapHeroOpacity, x: mapHeroX, y: mapHeroY, scale: 1 });
+            gsap.set('.kalimantan-map path', { fill: 'rgba(255,255,255,0)', stroke: 'rgba(255,255,255,0.6)' });
+          }
+        }
+      });
 
-    gsap.to('.first-text', {
-      opacity: 0,
-      y: -300,
-      ease: 'power1.out',
-      scrollTrigger: {
-        trigger: '.first-text',
-        start: '-=200 top',
-        end: '+=400',
-        // markers: true,
-        scrub: true,
-      }
-    });
+      tl.to({}, { duration: 0.3 })
+        .to('.hero-content', { opacity: 0, y: -40 })
+        .to('.hero-glow', { opacity: 0 }, '<')
+        .to('.kalimantan-map', { x: mapStoryX, y: mapStoryY, scale: mapStoryScale, opacity: 1, duration: 1, }, '<')
 
-    // Ngakalin dikit
-    gsap.fromTo('.section2-1', 
-      {y: 40, x: isMobile ? 16 : 40},
-      {}
-    )
-    gsap.fromTo('.section2-2', 
-      {y: isMobile ? 40 : -140, x: isMobile ? 16 : -40},
-      {}
-    )
-    gsap.fromTo('.text-section5',
-      {x: isDesktop ? 100 : 0},
-      {}
-    )
-    gsap.fromTo('.text-section6',
-      {y: 180},
-      {}
-    )
-    gsap.fromTo('.section6-1',
-      {y: -100},
-      {}
-    )
-    gsap.fromTo('.qta-section',
-      {y : -180},
-      {}
-    )
+        .to('.kalimantan-map path', { fill: '#16A34A' })
+        .to('.blue-dot', { attr: {r:400}}, '<')
+        .to('.story-glow-1', { opacity: 0.55 }, '<')
+        .to('.story-glow-2', { opacity: 0.45 }, '<')
+        .fromTo('.step-awal', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, '<')
+        .to({}, { duration: 1 })
 
-  //   gsap.fromTo(".first-text", 
-  //   {     opacity: 1,}, 
-  //   {
-  //     // yPercent: -150,
-  
-  //     scale: 0, y : 20,
-  //     scrollTrigger: {
-  //       trigger: '.first-text',
-  //       start: '-px 40%',
-  //       end: '+=80', // Sesuaikan jarak scroll-nya
-  //       markers: true,
-  //     }
-  //   }
-  // );
+        .to('.step-awal', { opacity: 0, y: -30 })
+        .to('.brown-dot', { attr: {r:400}},)
+        .to('.story-glow-1', { left: '-10%', top: '-15%', backgroundColor: '#C49A5A' }, '<')
+        .to('.story-glow-2', { left: '65%', top: '60%', backgroundColor: '#C49A5A' }, '<')
+        .fromTo('.step-kemarau', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, '<')
+        .to({}, { duration: 1 })
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '.story-telling-hero',
-        start: "top 40px",
-        end: "+=4000",
-        pin: true, 
-        scrub: 1,   
-      },
-    });
+        .to('.step-kemarau', { opacity: 0, y: -30 })
+        .to('.red-dot', { attr: {r:400}},)
+        .to('.story-glow-1', { left: '-8%', top: '0%', backgroundColor: '#EF4444' }, '<')
+        .to('.story-glow-2', { left: '64%', top: '50%', backgroundColor: '#EF4444' }, '<')
+        .fromTo('.step-api', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, '<')
+        .to({}, { duration: 1 })
 
-    tl.to('.kalimantan-map', {scale: mapSection2Scale, y: 0})
-      .fromTo(
-        ".section2word",
-        { opacity: 0, y: 15,},
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-        '+=1'
-      )
-      .fromTo(
-        ".red-dot",
-        {opacity: 0, r: 0},
-        {opacity: 1, r:4},
-        "<"
-      )
-      .fromTo(
-        ".section2word",
-        { opacity: 1, y: 0,},
-        {
-          opacity: 0,
-          y: -15,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-      )
-      .to(
-        ".red-dot",
-        {r: 360},
-      )
-      .to('.kalimantan-map', {scale: mapSection3Scale, x: mapSection3X, y: mapSection3Y})
-      // Section 3
-      .fromTo(
-        ".section3-item",
-        { opacity: 0, y: 15,},
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-      )
-      .fromTo(
-        ".section3-item",
-        { opacity: 1, y: 0,},
-        {
-          opacity: 0,
-          y: -15,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-        '+=1'
-      )
-      // Section 4
-      .fromTo(
-        ".section4-item",
-        { opacity: 0, y: 15,},
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-      )
-      .fromTo(
-        ".section4-item",
-        { opacity: 1, y: 0,},
-        {
-          opacity: 0,
-          y: -15,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-        '+=1'
-      )
-      // Section 5
-      .fromTo(
-        ".section5-item",
-        { opacity: 0, y: 15,},
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-      )
-      .fromTo(
-        ".section5-item",
-        { opacity: 1, y: 0,},
-        {
-          opacity: 0,
-          y: -15,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-        '+=1'
-      )
-      .fromTo(
-        ".kalimantan-map",
-        { },
-        {
-          scale: mapEndScale, x: 0
-        },
-      )
-      .to('.kalimantan-map', {y: -150})
-      .fromTo(
-        ".section6word",
-        { opacity: 0, y: 15,},
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-      // "<0"
-      )
-      .fromTo(
-        ".qta-item",
-        { opacity: 0, y: 15,},
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.4,
-          stagger: 0.08,
-          ease: "power2.out",
-        },
-      // "<0"
-      )
+        .to('.step-api', { opacity: 0, y: -30 })
+        .to('.dead-dot', { attr: {r:400}},)
+        .to('.story-glow-1', { opacity: 0 }, '<')
+        .to('.story-glow-2', { opacity: 0 }, '<')
+        .fromTo('.smoke', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, stagger: 0.1 }, '<')
+        .fromTo('.step-asap', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, '<')
+        .to({}, { duration: 1 })
 
+        .to('.step-asap', { opacity: 0 })
+        .to('.kalimantan-map', { opacity: 0 }, '<')
+
+      gsap.fromTo('.dampak-word',{opacity: 0.4}, {
+        opacity: 1,
+        stagger: 0.1,
+        scrollTrigger: {
+          trigger: '.dampak-section',
+          start: 'top top',
+          end: '+=1500',
+          pin: true,
+          scrub: true,
+        }
       })
 
-      return () => matchMedia.revert();
-  }, { scope : mainContainer })
-  
+      gsap.from('.quote-item', {
+        opacity: 0,
+        y: 40,
+        duration: 1,
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: '.quote-section',
+          start: 'top 65%',
+        }
+      });
+
+      gsap.from('.solusi-item', {
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: '.solusi-section',
+          start: 'top 70%',
+        }
+      })
+    })
+
+    return () => matchMedia.revert();
+  }, { scope: mainContainer })
+
   return(
     <>
-      <div ref={mainContainer} id="StoryTelling" className="w-full max-w-7xl mx-auto text-zinc-50 py-10 px-4">
+      <div ref={mainContainer} id="StoryTelling" className="w-full text-zinc-50">
 
-      <div className="story-telling-hero">
+        <section className="story-stage relative w-full h-dvh">
 
-        {/* Section 1 */}
-        <div className="flex min-h-screen justify-center items-center">
-          <div className="kalimantan-map absolute">
+          <div className="hero-glow w-[400px] h-[400px] rounded-full bg-redglow absolute blur-[150px] -top-10 -left-56 pointer-events-none"></div>
+          <div className="hero-glow w-[400px] h-[400px] rounded-full bg-redglow absolute blur-[150px] -bottom-10 -right-44 pointer-events-none"></div>
+
+          <div className="story-glow-1 opacity-0 absolute left-[68%] top-[-8%] w-[70vw] h-[70vw] md:w-[50vw] md:h-[50vw] lg:w-[36vw] lg:h-[36vw] rounded-full bg-blue-600 blur-[140px] pointer-events-none"></div>
+          <div className="story-glow-2 opacity-0 absolute left-[-12%] top-[58%] w-[70vw] h-[70vw] md:w-[50vw] md:h-[50vw] lg:w-[36vw] lg:h-[36vw] rounded-full bg-blue-600 blur-[140px] pointer-events-none"></div>
+
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div className="kalimantan-map relative w-[62vw] md:w-[50vw] lg:w-[36vw] max-w-[34rem] [&_svg]:h-auto">
               <KalimantanMap/>
-          </div>
-          <div className="absolute font-plusJktSans md:max-w-5xl max-w-7xl flex min-h-screen justify-center items-center text-center">
-            <h1 className="first-text flex  flex-wrap justify-center items-center lg:text-6xl  text-2xl [word-spacing:2rem] font-bold">
-              {firstText.map((word, i) => (
-                <span key={i} className="word max-md:mx-2 mx-6 lg:my-2">{word}</span>
-              ))}
-            </h1>
-          </div>
-
-        {/* Section 2 */}
-          <div className="text-section2 top-0 absolute flex flex-col md:justify-between mx-auto h-dvh w-full max-w-3xl pt-28 md:text-xl text-lg font-bold font-plusJktSans">
-          <h1 className="section2-1 flex justify-start items-start">
-            {section2Text1.map((word, i) => (
-                <span key={i} className="section2word mx-1">{word}</span>
-              ))}
-          </h1>
-          <h1 className="section2-2 flex md:justify-end md:items-end">
-            {section2Text2.map((word, i) => (
-                <span key={i} className="section2word mx-1">{word}</span>
-              ))}
-          </h1>
-        </div>
-
-                
-        {/* Section 3 */}        
-        <div className="text-section3 absolute flex flex-col h-dvh w-full max-w-3xl right-0 items-center justify-center gap-2 font-plusJktSans max-md:pt-40">
-          <div className="flex flex-col gap-2 md:items-end items-center">
-            <div className="section3-item text-7xl max-md:text-4xl font-bold text-red-500">
-              <h1 className="">1,6</h1>
-            </div>
-            <div className="section3-item text-5xl max-md:text-3xl font-medium">
-              <h1>juta hektar</h1>
-            </div>
-            <div className="section3-item text-lg max-md:text-base font-light text-zinc-400">
-              <h1>lahan terbakar pada tahun 2019</h1>
-            </div>
-            <div className="section3-item text-xl max-md:text-lg font-light text-red-400">
-              <h1>Dalam hitungan minggu</h1>
-            </div>
-            <div className="section3-item flex flex-wrap gap-2 text-zinc-700 max-md:hidden">
-              <h1>Sumber: KLHK (SiPongi). Verifikasi angka sebelum dipakai</h1>
-              <Info/>
+              <div className="smoke opacity-0 absolute -left-[20%] top-[20%] w-full aspect-square rounded-full bg-neutral-200/80 blur-[90px]"></div>
+              <div className="smoke opacity-0 absolute left-[20%] top-0 w-full aspect-square rounded-full bg-neutral-300/40 blur-[90px]"></div>
+              <div className="smoke opacity-0 absolute left-[30%] top-[0%] w-[90%] aspect-square rounded-full bg-neutral-400 blur-[90px]"></div>
             </div>
           </div>
-        </div>
 
-        {/* Section 4 */}
-        <div className="text-section4 absolute flex flex-col h-dvh w-full max-w-3xl right-0 items-center justify-center gap-2 font-plusJktSans max-md:pt-40">
-          <div className="flex flex-col md:items-end items-center">
-            <div className="section4-item text-6xl max-md:text-4xl font-semibold mb-2">
-              <h1>Api padam.</h1>
-            </div>
-            <div className="section4-item text-6xl max-md:text-4xl font-semibold text-red-300">
-              <h1>Asapnya tidak.</h1>
-            </div>
-            <div className="section4-item text-lg max-md:text-md text-zinc-400 font-light mt-10">
-              <h1>Terbawa angin ke kota kota,</h1>
-            </div>
-            <div className="section4-item text-lg max-md:text-md text-zinc-400 font-light">
-              <h1>Bahkan melintasi batas negara.</h1>
-            </div>
-          </div>
-        </div>
-
-        {/* Section 5 */}
-        <div className="text-section5 absolute flex flex-col h-dvh w-full max-w-3xl right-0 items-center justify-center gap-2 font-plusJktSans max-md:pt-56">
-          <div className="flex flex-col items-end gap-4 max-md:scale-75">
-            {/* Item 1 */}
-            <div className="section5-item border border-neutral-700 p-3 rounded-2xl bg-neutral-800 flex gap-4 w-full min-w-md">
-              <div className="p-4 bg-red-500 rounded-xl">
-                <Stethoscope/>
-              </div>
-              <div className="flex flex-col">
-                <div className="font-semibold text-xl"><h1>Kasus ISPA meningkat</h1></div>
-                <p className="text-sm text-zinc-400">Anak-anak dan lansia paling rentan.</p>
-              </div>
-            </div>
-            {/* Item 2 */}
-            <div className="section5-item border border-neutral-700 p-3 rounded-2xl bg-neutral-800 flex gap-4 w-full">
-              <div className="p-4 bg-red-500 rounded-xl">
-                <School/>
-              </div>
-              <div className="flex flex-col">
-                <div className="font-semibold text-xl"><h1>Sekolah diliburkan</h1></div>
-                <p className="text-sm text-zinc-400">Pembelajaran terganggu.</p>
-              </div>
-            </div>
-            {/* Item 3 */}
-            <div className="section5-item border border-neutral-700 p-3 rounded-2xl bg-neutral-800 flex gap-4 w-full">
-              <div className="p-4 bg-red-500 rounded-xl">
-                <Plane/>
-              </div>
-              <div className="flex flex-col">
-                <div className="font-semibold text-xl"><h1>Penerbangan tertunda</h1></div>
-                <p className="text-sm text-zinc-400">Jarak pandang turun drastis.</p>
-              </div>
-            </div>
-            {/* Item 4 */}
-            <div className="section5-item border border-neutral-700 p-3 rounded-2xl bg-neutral-800 flex gap-4 w-full">
-              <div className="p-4 bg-red-500 rounded-xl">
-                <PawPrint/>
-              </div>
-              <div className="flex flex-col">
-                <div className="font-semibold text-xl"><h1>Satwa kehilangan rumah</h1></div>
-                <p className="text-sm text-zinc-400">Orangutan dan banyak spesies lain.</p>
+          <div className="hero-content absolute inset-0 z-20">
+            <div className="max-w-7xl mx-auto h-full flex items-end lg:items-center px-6 md:px-12 pb-[8vh] lg:pb-0">
+              <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-4 lg:gap-5 w-full max-w-2xl mx-auto lg:mx-0">
+                <h1 className="font-plusJktSans font-extrabold text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight">
+                  <span className="hero-item block text-red-500">Asap Hari Ini,</span>
+                  <span className="hero-item block text-red-300">Taruhan Esok Pagi</span>
+                </h1>
+                <p className="hero-item font-inter font-medium text-sm md:text-xl lg:text-2xl text-neutral-400 max-w-md">Saat hutan dan lahan terbakar, dampaknya merembet ke kualitas udara dan masa depan bersama.</p>
+                <div className="hero-item w-full flex flex-col md:flex-row md:justify-center lg:justify-start gap-3 md:gap-4 mt-2">
+                  <a href="#dampak" className="w-full md:w-fit text-center px-6 py-3 rounded-lg border border-red-400 bg-red-500 font-plusJktSans font-semibold hover:bg-red-500/80 transition-all">Pelajari Dampaknya</a>
+                  <Link to="/Pantau" className="w-full md:w-fit text-center px-6 py-3 rounded-lg border border-red-400/70 bg-red-500/10 text-red-300 font-plusJktSans font-semibold hover:bg-red-500/20 transition-all">Lihat Kualitas Udara</Link>
+                </div>
+                <div className="hero-item flex items-center gap-2 mt-6 lg:mt-10 text-neutral-500">
+                  <span className="text-xs">Gulir ke bawah</span>
+                  <ArrowDown className="w-4 h-4 animate-bounce"/>
+                </div>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Section 6 */}
-          <div className="text-section6 top-0 absolute flex flex-col gap-28 justify-center items-center mx-auto h-dvh w-full md:max-w-3xl pt-28">
-              <h1 className="section6-1 flex flex-wrap justify-center md:text-4xl text-3xl font-bold font-plusJktSans">
-                {section3Text1.map((word, i) => (
-                    <span key={i} className="section6word mx-4 max-md:mx-2">{word}</span>
-                  ))}
-              </h1>
-              <div className="qta-section flex max-md:flex-col gap-6 max-md:gap-4 max-md:items-center md:justify-center mx-auto h-fit w-full max-w-7xl font-plusJktSans">
-                <button className="qta-item flex gap-2 rounded-2xl h-fit cursor-pointer border border-red-400 bg-red-500 hover:bg-transparent px-4 py-3 min-w-56 md:max-w-56 max-md:w-full justify-center transition-all">Lihat titik api hari ini <MoveRight/></button>
-                <button className="qta-item flex gap-2 rounded-2xl h-fit cursor-pointer border border-neutral-600 hover:border-neutral-700 px-4 py-3 min-w-56 md:max-w-56 max-md:w-full justify-center transition-all">Pelajari masalahnya</button>
+          <div className="absolute inset-0 z-10 pointer-events-none mt-36">
+            <div className="max-w-7xl mx-auto h-full flex items-end justify-center lg:items-center lg:justify-end px-6 md:px-12 pb-[10vh] lg:pb-0">
+              <div className="relative w-full md:max-w-xl lg:max-w-none lg:w-[46%] h-[20rem] md:h-[22rem]">
+
+                <div className="step-awal opacity-0 absolute inset-0 flex flex-col justify-start lg:justify-center items-center lg:items-start text-center lg:text-left gap-4">
+                  <span className="w-fit px-3 py-1 rounded-full bg-blue-500 text-xs font-plusJktSans font-bold uppercase tracking-widest">Awal Mula</span>
+                  <p className="font-inter font-medium text-base md:text-xl lg:text-2xl">Di bawah hutan Kalimantan, ada tanah yang menyimpan air ribuan tahun. Namanya gambut. Selama ia basah, api tak punya tempat berpijak. Lalu kanal-kanal digali untuk membuka lahan, dan airnya perlahan pergi.</p>
+                </div>
+
+                <div className="step-kemarau opacity-0 absolute inset-0 flex flex-col justify-start lg:justify-center items-center lg:items-start text-center lg:text-left gap-4">
+                  <span className="w-fit px-3 py-1 rounded-full bg-neutral-100 text-neutral-900 text-xs font-plusJktSans font-bold uppercase tracking-widest">Kemarau</span>
+                  <p className="font-inter font-medium text-base md:text-xl lg:text-2xl">Saat kemarau datang dan gambut yang kering menjadi bahan bakar. Satu api kecil cukup. Ia tidak selalu terlihat menyala: api merambat di bawah permukaan, membara berhari-hari, dan sulit dipadamkan.</p>
+                </div>
+
+                <div className="step-api opacity-0 absolute inset-0 flex flex-col justify-start lg:justify-center items-center lg:items-start text-center lg:text-left gap-4">
+                  <span className="w-fit px-3 py-1 rounded-full bg-red-500 text-xs font-plusJktSans font-bold uppercase tracking-widest">Api Menyebar</span>
+                  <p className="font-inter font-medium text-base md:text-xl lg:text-2xl">Api bisa dilokalisir, tetapi asapnya tidak. Ia naik, lalu angin membawanya melewati hutan, sungai, dan batas desa. Langit yang tadinya biru mulai memucat.</p>
+                </div>
+
+                <div className="step-asap opacity-0 absolute inset-0 flex flex-col justify-start lg:justify-center items-center lg:items-start text-center lg:text-left gap-4">
+                  <span className="w-fit px-3 py-1 rounded-full bg-[#B08D57] text-xs font-plusJktSans font-bold uppercase tracking-widest">Asap Menyelimuti</span>
+                  <p className="font-inter font-medium text-base md:text-xl lg:text-2xl">Pada akhirnya asap menyelimuti dan terbawa sampai ke tempat orang tinggal. Jendela ditutup rapat. Masker dipakai ke sekolah. Pagi hari, anak-anak menatap langit yang tak lagi biru.</p>
+                </div>
+
               </div>
-        </div>
+            </div>
+          </div>
+        </section>
 
+        <section id="dampak" className="dampak-section relative w-full h-dvh flex items-center">
+          <div className="w-[420px] h-[420px] rounded-full bg-redglow absolute blur-[150px] -bottom-24 -right-40 pointer-events-none"></div>
+          <div className="relative max-w-7xl mx-auto w-full px-6 md:px-12">
+            <div className="max-w-4xl">
+              <span className="block w-fit max-md:mx-auto mb-4 md:mb-6 px-3 py-1 rounded-full bg-red-500 text-xs font-plusJktSans font-bold uppercase tracking-widest">Dampak</span>
+              <p className="font-plusJktSans font-bold text-xl md:text-3xl leading-snug max-md:text-justify">
+                {dampakText.map((word, i) => (
+                  <span key={i} className="dampak-word opacity-40">{word} </span>
+                ))}
+              </p>
+            </div>
+          </div>
+        </section>
 
-          
-        </div>
+        <section className="quote-section relative w-full min-h-[80dvh] flex items-center justify-center px-6 py-24">
+          <div className="w-[620px] h-[420px] rounded-full bg-redglow absolute blur-[150px] -left-20 pointer-events-none"></div>
+          <div className="relative flex flex-col items-center gap-4 md:gap-6 text-center">
+            <Quote className="quote-item w-8 h-8 md:w-10 md:h-10 text-red-300"/>
+            <h2 className="quote-item font-plusJktSans font-bold text-2xl md:text-4xl lg:text-5xl max-w-xs md:max-w-xl lg:max-w-2xl">Setiap Napas Adalah Hak, Bukan Risiko</h2>
+          </div>
+        </section>
 
-        
+        <section className="solusi-section relative w-full px-6 md:px-12 pt-16 pb-28">
+          {/* <div className="w-[420px] h-[420px] rounded-full bg-redglow absolute blur-[150px] -right-24 top-0 pointer-events-none z-0"></div> */}
+          <div className="relative max-w-5xl mx-auto">
+            <div className="text-center mb-8 md:mb-12">
+              <h2 className="solusi-item font-plusJktSans font-bold text-2xl md:text-4xl">Solusi untuk Lingkungan Kita</h2>
+              <p className="solusi-item font-inter text-sm md:text-lg text-neutral-400 mt-3 max-w-xs md:max-w-none mx-auto">Dari melihat, memahami, sampai bertindak, semuanya dalam satu tempat.</p>
+            </div>
 
+            <div className="grid md:grid-cols-3 gap-4 md:gap-5">
+              <SolusiCard icon={<Radar className="w-5 h-5"/>} title="Pantau" desc="Lihat titik api, kualitas udara, dan arah angin pada peta interaktif." linkText="Mulai Memantau" linkTo="/Pantau"/>
+              <SolusiCard icon={<BookOpen className="w-5 h-5"/>} title="Pahami" desc="Kenali penyebab karhutla dan dampaknya bagi kita semua." linkText="Pelajari" linkTo="/Edukasi"/>
+              <SolusiCard icon={<ShieldCheck className="w-5 h-5"/>} title="Cegah" desc="Cek risiko di sekitarmu dan temukan langkah nyata yang bisa dilakukan." linkText="Ayo Mulai" linkTo="/Pantau"/>
+            </div>
+          </div>
+        </section>
 
-
-      </div>
-          
       </div>
     </>
   )
 }
 
-function SectionBerawal() {
+function SolusiCard({ icon, title, desc, linkText, linkTo }) {
   return(
-    <>
-    
-    </>
+    <Link to={linkTo} className="solusi-item group flex flex-col gap-3 md:gap-4 p-5 md:p-6 rounded-2xl border border-white/10 bg-white/5 hover:border-red-500/40 transition-colors">
+      <div className="flex items-center gap-3">
+        <div className="p-2 md:p-2.5 rounded-lg bg-red-500">{icon}</div>
+        <h3 className="font-plusJktSans font-semibold text-xl md:text-2xl">{title}</h3>
+      </div>
+      <p className="font-inter text-sm text-neutral-400">{desc}</p>
+      <span className="mt-auto flex items-center gap-2 text-sm font-semibold text-red-300">{linkText} <MoveRight className="w-4 h-4 group-hover:translate-x-1 transition-transform"/></span>
+    </Link>
   )
 }
 

@@ -40,11 +40,38 @@ const KalimantanMap = (props) => (
 
         <g clipPath="url(#kalimantan-clip)">
           <circle
+            className="blue-dot"
+            cx="360"
+            cy="390"
+            r="0"
+            fill="#15AA59"
+          />
+        </g>
+        <g clipPath="url(#kalimantan-clip)">
+          <circle
+            className="brown-dot"
+            cx="360"
+            cy="390"
+            r="0"
+            fill="#A28048"
+          />
+        </g>
+        <g clipPath="url(#kalimantan-clip)">
+          <circle
             className="red-dot"
             cx="360"
             cy="390"
             r="0"
-            fill="#ef4444"
+            fill="#FB312A"
+          />
+        </g>
+        <g clipPath="url(#kalimantan-clip)">
+          <circle
+            className="dead-dot"
+            cx="360"
+            cy="390"
+            r="0"
+            fill="#757575"
           />
         </g>
       </g>

@@ -3,8 +3,12 @@ import Home from "./pages/Home/Home";
 import Education from "./pages/Education/Education";
 import Monitoring from "./pages/Features/Monitoring";
 import Faq from "./pages/Faq/Faq";
+import { useEffect } from "react";
 
 function App() {
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   return (
     <>

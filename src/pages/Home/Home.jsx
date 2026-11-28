@@ -10,9 +10,9 @@ export default function Home() {
         <>
             <Navbar/>
             <StoryTelling/>
-            <Impact/>
+            {/* <Impact/>
             <Features/>
-            <StartHere/>
+            <StartHere/> */}
             <Footer/>
         </>
     )
