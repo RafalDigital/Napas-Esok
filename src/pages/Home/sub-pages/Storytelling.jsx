@@ -170,7 +170,7 @@ export default function StoryTelling() {
           </div>
 
           <div className="hero-content absolute inset-0 z-20">
-            <div className="max-w-7xl mx-auto h-full flex max-md:items-end lg:items-center px-6 md:px-12 pb-[8vh] lg:pb-0">
+            <div className="max-w-7xl mx-auto h-screen flex items-end lg:items-center px-6 md:px-12 pb-[8vh] lg:pb-0">
               <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-4 lg:gap-5 w-full max-w-2xl mx-auto lg:mx-0">
                 <h1 className="font-plusJktSans font-extrabold text-3xl sm:text-4xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight">
                   <span className="hero-item block text-red-500">Asap Hari Ini,</span>
@@ -190,7 +190,7 @@ export default function StoryTelling() {
           </div>
 
           <div className="absolute inset-0 z-10 pointer-events-none mt-36">
-            <div className="max-w-7xl mx-auto h-full flex items-end justify-center lg:items-center lg:justify-end px-6 md:px-12 pb-[10vh] lg:pb-0">
+            <div className="max-w-7xl mx-auto h-screen flex flex-col justify-end lg:justify-center lg:items-end px-6 md:px-12 pb-[10vh] lg:pb-0">
               <div className="relative w-full md:max-w-xl lg:max-w-none lg:w-[46%] h-[20rem] md:h-[22rem]">
 
                 <div className="step-awal opacity-0 absolute inset-0 flex flex-col justify-start lg:justify-center items-center lg:items-start text-center lg:text-left gap-4">
@@ -214,6 +214,7 @@ export default function StoryTelling() {
                 </div>
 
               </div>
+              <span className="block md:hidden top-0 opacity-0 font-inter font-light text-xl text-neutral-400">#KARHUTLA</span>
             </div>
           </div>
         </section>
