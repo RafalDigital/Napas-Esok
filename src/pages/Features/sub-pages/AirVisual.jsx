@@ -51,7 +51,7 @@ export default function AirVisual() {
 function AirVisualMap({ isFull }) {
 
   return (
-    <div className={`relative w-full overflow-hidden ${isFull ? 'h-full' : 'h-[calc(100vh-150px)] min-h-[400px]'}`}> 
+    <div className={`relative w-full overflow-hidden ${isFull ? 'h-full' : 'md:h-[calc(100vh-150px)] md:min-h-[400px] max-md:aspect-video'}`}> 
       <iframe
         src="https://www.iqair.com/id/embeddable-map"
         data-city="indonesia"
