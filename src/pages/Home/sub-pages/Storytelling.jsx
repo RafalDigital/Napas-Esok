@@ -37,8 +37,8 @@ export default function StoryTelling() {
       const mapStoryX = isDesktop ? '-21vw' : isTablet ? '-5vw' : '-20vw'
       const mapStoryY = isDesktop ? '0vh' : isTablet ? '-18vh' : '-18vh'
       const mapStoryScale = isDesktop ? 0.95 : isTablet ? 0.9 : 0.6
-      const mapIntroScale = isDesktop ? 1: isTablet ? 0.9 : 0.6
-      const mapTop = isDesktop ? '' : isTablet ? '' : '5vw'
+      const mapIntroScale = isDesktop ? 1: isTablet ? 0.9 : 0.5
+      const mapTop = isDesktop ? '' : isTablet ? '' : '8vw'
 
       gsap.set('.kalimantan-map path', { fill: 'rgba(255,255,255,0)', stroke: 'rgba(255,255,255,0.6)' })
 
