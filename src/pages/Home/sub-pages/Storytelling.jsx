@@ -36,8 +36,8 @@ export default function StoryTelling() {
       const mapHeroOpacity = 1
       const mapStoryX = isDesktop ? '-21vw' : '0vw'
       const mapStoryY = isDesktop ? '0vh' : isTablet ? '-18vh' : '-18vh'
-      const mapStoryScale = isDesktop ? 0.95 : isTablet ? 0.9 : 0.6
-      const mapIntroScale = isDesktop ? 1: isTablet ? 0.9 : 0.5
+      const mapStoryScale = isDesktop ? 0.95 : isTablet ? 1 : 1
+      const mapIntroScale = isDesktop ? 1: isTablet ? 1 : 1
       const mapTop = isDesktop ? '' : isTablet ? '' : '8vw'
 
       gsap.set('.kalimantan-map path', { fill: 'rgba(255,255,255,0)', stroke: 'rgba(255,255,255,0.6)' })
@@ -191,7 +191,7 @@ export default function StoryTelling() {
           </div>
 
           <div className="absolute inset-0 z-10 pointer-events-none mt-36">
-            <div className="max-w-7xl mx-auto h-screen flex flex-col justify-end lg:justify-center lg:items-end px-6 md:px-12 pb-[10vh] lg:pb-0">
+            <div className="max-w-7xl mx-auto h-screen flex flex-col max-lg:justify-end max-lg:items-center lg:justify-center lg:items-end px-6 md:px-12 pb-[10vh] lg:pb-0">
               <div className="relative w-full md:max-w-xl lg:max-w-none lg:w-[46%] h-[20rem] md:h-[22rem]">
 
                 <div className="step-awal opacity-0 absolute inset-0 flex flex-col justify-start lg:justify-center items-center lg:items-start text-center lg:text-left gap-4">
