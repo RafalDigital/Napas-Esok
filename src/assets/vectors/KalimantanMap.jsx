@@ -5,8 +5,7 @@ import * as React from "react";
 const KalimantanMap = (props) => (
   <svg
     className="kalimantan"
-    width="532px"
-    height="573px"
+    viewBox="0 0 532 573"
     xmlns="http://www.w3.org/2000/svg"
     xmlnsXlink="http://www.w3.org/1999/xlink"
     xmlSpace="preserve"
@@ -16,6 +15,7 @@ const KalimantanMap = (props) => (
       clipRule: "evenodd",
       strokeLinejoin: "round",
       strokeMiterlimit: 2,
+      marginBlock: 'auto',
     }}
     {...props}
   >

@@ -31,10 +31,10 @@ export default function StoryTelling() {
     }, (context) => {
       const { isDesktop, isTablet } = context.conditions
 
-      const mapHeroX = isDesktop ? '24vw' : isTablet ? '-5vw' : '-20vw'
+      const mapHeroX = isDesktop ? '24vw' : '0vw'
       const mapHeroY = isDesktop ? '0vh' : isTablet ? '-18vh' : '-18vh'
       const mapHeroOpacity = 1
-      const mapStoryX = isDesktop ? '-21vw' : isTablet ? '-5vw' : '-20vw'
+      const mapStoryX = isDesktop ? '-21vw' : '0vw'
       const mapStoryY = isDesktop ? '0vh' : isTablet ? '-18vh' : '-18vh'
       const mapStoryScale = isDesktop ? 0.95 : isTablet ? 0.9 : 0.6
       const mapIntroScale = isDesktop ? 1: isTablet ? 0.9 : 0.5
