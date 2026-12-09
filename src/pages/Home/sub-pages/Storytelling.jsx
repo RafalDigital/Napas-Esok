@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -253,7 +254,7 @@ export default function StoryTelling() {
             <div className="grid md:grid-cols-3 gap-4 md:gap-5">
               <SolusiCard icon={<Radar className="w-5 h-5"/>} title="Pantau" desc="Lihat titik api, kualitas udara, dan arah angin pada peta interaktif." linkText="Mulai Memantau" linkTo="/Pantau"/>
               <SolusiCard icon={<BookOpen className="w-5 h-5"/>} title="Pahami" desc="Kenali penyebab karhutla dan dampaknya bagi kita semua." linkText="Pelajari" linkTo="/Edukasi"/>
-              <SolusiCard icon={<ShieldCheck className="w-5 h-5"/>} title="Cegah" desc="Cek risiko di sekitarmu dan temukan langkah nyata yang bisa dilakukan." linkText="Ayo Mulai" linkTo="/Pantau"/>
+              <SolusiCard icon={<ShieldCheck className="w-5 h-5"/>} title="Inovasi" desc="Uji simulasi perangkat Arduino pemantau suhu, alarm kebakaran hutan, dan alert ke bot Telegram." linkText="Mulai Simulasi" linkTo="/Inovasi"/>
             </div>
           </div>
         </section>
@@ -264,8 +265,10 @@ export default function StoryTelling() {
 }
 
 function SolusiCard({ icon, title, desc, linkText, linkTo }) {
+  const navigate = useNavigate();
+
   return(
-    <Link to={linkTo} className="solusi-item group flex flex-col gap-3 md:gap-4 p-5 md:p-6 rounded-2xl border border-white/10 bg-white/5 hover:border-red-500/40 transition-colors">
+    <Link onClick={() => navigate(linkTo)} className="solusi-item group flex flex-col gap-3 md:gap-4 p-5 md:p-6 rounded-2xl border border-white/10 bg-white/5 hover:border-red-500/40 transition-colors">
       <div className="flex items-center gap-3">
         <div className="p-2 md:p-2.5 rounded-lg bg-red-500">{icon}</div>
         <h3 className="font-plusJktSans font-semibold text-xl md:text-2xl">{title}</h3>

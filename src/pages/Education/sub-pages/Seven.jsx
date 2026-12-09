@@ -1,8 +1,10 @@
 import { RiArrowRightLongLine } from "@remixicon/react";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { useNavigate } from 'react-router-dom';
 
 export default function Seven() {
+    const navigate = useNavigate();
 
     const referenceData = [
         {
@@ -88,7 +90,7 @@ export default function Seven() {
                 <div className="p-6 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white mt-16">
                     <h1 className="font-plusJktSans font-bold text-xl mb-2">Siap melihat kondisi di daerahmu?</h1>
                     <p className="font-inter text-md/8 font-light text-neutral-400 mb-4">Buka pantauan titik panas dan kualitas udara secara langsung.</p>
-                    <a className="px-5 py-2.5 flex gap-2 w-fit cursor-pointer border border-red-400 bg-[#EF4444] font-inter font-medium text-sm rounded-lg hover:bg-[#EF4444]/80 transition-all group">Buka pantauan <RiArrowRightLongLine className="group-hover:translate-x-1.5 transition-all"/></a>
+                    <a onClick={() => navigate('/Pantau')} className="px-5 py-2.5 flex gap-2 w-fit cursor-pointer border border-red-400 bg-[#EF4444] font-inter font-medium text-sm rounded-lg hover:bg-[#EF4444]/80 transition-all group">Buka pantauan <RiArrowRightLongLine className="group-hover:translate-x-1.5 transition-all"/></a>
                 </div>
             </div>
             

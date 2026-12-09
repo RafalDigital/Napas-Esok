@@ -87,6 +87,7 @@ export default function Navbar() {
                     <a onClick={() => navigate('/')} className="px-3 py-1.5 bg-transparent hover:bg-neutral-800 rounded-lg cursor-pointer">Beranda</a>
                     <a onClick={() => navigate('/Edukasi')} className="px-3 py-1.5 bg-transparent hover:bg-neutral-800 rounded-lg cursor-pointer">Edukasi</a>
                     <a onClick={() => navigate('/Pantau')} className="px-3 py-1.5 bg-transparent hover:bg-neutral-800 rounded-lg cursor-pointer">Pantau</a>
+                    <a onClick={() => navigate('/Inovasi')} className="px-3 py-1.5 bg-transparent hover:bg-neutral-800 rounded-lg cursor-pointer">Inovasi</a>
                     <a onClick={() => navigate('/Faq')} className="px-3 py-1.5 bg-transparent hover:bg-neutral-800 rounded-lg cursor-pointer">FAQ</a>
                 </div>
 
@@ -147,6 +148,7 @@ function MenuBar({ isOpen, onClose, onNavigate }) {
                 <button onClick={() => onNavigate('/')} className="text-left item w-full px-4 py-3 hover:bg-neutral-800/60 rounded-xl transition-all font-medium text-base">Beranda</button>
                 <button onClick={() => onNavigate('/Edukasi')} className="text-left item w-full px-4 py-3 hover:bg-neutral-800/60 rounded-xl transition-all font-medium text-base">Edukasi</button>
                 <button onClick={() => onNavigate('/Pantau')} className="text-left item w-full px-4 py-3 hover:bg-neutral-800/60 rounded-xl transition-all font-medium text-base">Pantau</button>
+                <button onClick={() => onNavigate('/Inovasi')} className="text-left item w-full px-4 py-3 hover:bg-neutral-800/60 rounded-xl transition-all font-medium text-base">Inovasi</button>
                 <button onClick={() => onNavigate('/Faq')} className="text-left item w-full px-4 py-3 hover:bg-neutral-800/60 rounded-xl transition-all font-medium text-base">FAQ</button>
             </div>
         </div>

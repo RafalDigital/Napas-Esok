@@ -4,6 +4,7 @@ import Education from "./pages/Education/Education";
 import Monitoring from "./pages/Features/Monitoring";
 import Faq from "./pages/Faq/Faq";
 import { useEffect } from "react";
+import Simulation from "./pages/Simulation/Simulation";
 
 function App() {
   useEffect(() => {
@@ -18,6 +19,7 @@ function App() {
             <Route path="/" element={<Home/>}/>
             <Route path="/Edukasi" element={<Education/>}/>
             <Route path="/Pantau" element={<Monitoring/>}/>
+            <Route path="/Inovasi" element={<Simulation/>}/>
             <Route path="/Faq" element={<Faq/>}/>
           </Routes>
         </div>
