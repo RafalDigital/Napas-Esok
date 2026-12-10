@@ -42,8 +42,8 @@ export default function Arduino() {
                     )}
                     <SipongiMap isFull={isSiPongiFull}/>
                 </div>
-
                 <HowWork/>
+                <HowUse/>
 
             </div>
         </>
@@ -83,7 +83,41 @@ function HowWork() {
                     <div className="p-6 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
                         <p className="font-inter text-sm font-light text-neutral-400">STEP 3</p>
                         <h1 className="font-plusJktSans font-bold text-xl mt-2">Data dikirim ke bot Telegram sebagai notifikasi</h1>
-                        <a href="https://t.me/alarm_hutan_01_bot" className="flex gap-2 items-center mt-2 w-fit cursor-pointer text-neutral-500 transition-all hover:text-neutral-300 font-inter font-medium text-sm"><RiTelegram2Line size={16}/> @alarm_hutan_01_bot</a>
+                        {/* <a href="https://t.me/alarm_hutan_01_bot" className="flex gap-2 items-center mt-2 w-fit cursor-pointer text-neutral-500 transition-all hover:text-neutral-300 font-inter font-medium text-sm"><RiTelegram2Line size={16}/> @alarm_hutan_01_bot</a> */}
+                    </div>
+                </div>
+            </div>
+        </>
+    )
+}
+
+function HowUse() {
+    return(
+        <>
+            <div className="w-full max-w-7xl mx-auto mt-20">
+                <h1 className="font-plusJktSans text-center font-bold text-4xl mb-3">Bagaimana cara mencoba simulasinya?</h1>
+                <div className="flex gap-6 mt-8">
+                    <div className="p-6 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
+                        <p className="font-inter text-sm font-light text-neutral-400">STEP 1</p>
+                        <h1 className="font-plusJktSans font-bold text-lg mt-2">Ikuti Bot Telegram yang telah disediakan untuk menerima notifikasi (<a href="https://t.me/alarm_hutan_01_bot" className="cursor-pointer text-neutral-500 transition-all hover:text-neutral-300 font-inter font-medium"> @alarm_hutan_01_bot</a> ).</h1>
+                    </div>
+                    <div className="p-6 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
+                        <p className="font-inter text-sm font-light text-neutral-400">STEP 2</p>
+                        <h1 className="font-plusJktSans font-bold text-lg mt-2">Buka simulasi Arduino kami di dalam kotak tersebut.</h1>
+                    </div>
+                    <div className="p-6 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
+                        <p className="font-inter text-sm font-light text-neutral-400">STEP 3</p>
+                        <h1 className="font-plusJktSans font-bold text-lg mt-2">Jalankan simulasi dengan menekan tombol mulai (Play)</h1>
+                    </div>
+                </div>
+                <div className="flex gap-6 mt-6">
+                    <div className="p-6 flex-1 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
+                        <p className="font-inter text-sm font-light text-neutral-400">STEP 4</p>
+                        <h1 className="font-plusJktSans font-bold text-lg mt-2">Tunggu hingga simulasi menjalankan seluruh proses.</h1>
+                    </div>
+                    <div className="p-6 flex-3 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
+                        <p className="font-inter text-sm font-light text-neutral-400">STEP 5</p>
+                        <h1 className="font-plusJktSans font-bold text-lg mt-2">Terima notifikasi otomatis melalui Telegram. Bot akan mengirimkan pemberitahuan ketika kondisi simulasi memenuhi skenario deteksi. Pada simulasi ini, sistem juga akan mengaktifkan pompa secara otomatis sebagai bagian dari demonstrasi mekanisme penanganan dini.</h1>
                     </div>
                 </div>
             </div>

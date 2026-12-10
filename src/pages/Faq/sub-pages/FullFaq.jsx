@@ -106,7 +106,7 @@ export default function FullFaq() {
                     <button onClick={clearInput} className="cursor-pointer transition-all hover:text-neutral-500"><X/></button>
                 </div>
             </header>
-            <div className="w-full max-w-5xl mx-auto pb-20">
+            <div className="w-full max-w-5xl mx-auto pb-10">
                 {filteredFaqs.map((faq) => (
                     <AccordionCard title={faq.title} content={faq.content}/>
                 ))}
