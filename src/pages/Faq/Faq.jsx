@@ -18,7 +18,7 @@ export default function Faq() {
                         <h1 className="text-2xl text-center font-plusJktSans font-bold mt-4 mb-2">Fondasi Teknologi Website</h1>
                         <p className="text-lg text-center text-neutral-400 font-inter max-w-2xl mb-6">Teknologi yang menjadi fondasi di balik website ini.</p>
                         <span className="block text-xs w-fit px-3 py-1 font-plusJktSans font-bold border border-neutral-600 rounded-2xl mb-4">Bahasa Pemograman</span>
-                        <div className="flex gap-6">
+                        <div className="flex flex-wrap justify-center gap-6">
                             <div className="px-6 py-3 bg-[#F54927] flex gap-2 rounded-lg">
                                 <RiHtml5Fill/>
                                 HTML 5
@@ -32,8 +32,8 @@ export default function Faq() {
                                 JavaScript
                             </div>
                         </div>
-                        <span className="block text-xs w-fit px-3 py-1 font-plusJktSans font-bold border border-neutral-600 rounded-2xl my-4">Framework</span>
-                        <div className="flex gap-6">
+                        <span className="block text-xs w-fit px-3 py-1 font-plusJktSans font-bold border border-neutral-600 rounded-2xl mt-6 mb-4">Framework</span>
+                        <div className="flex flex-wrap justify-center gap-6">
                             <div className="px-6 py-3 bg-[#61DBFB] flex gap-2 rounded-lg text-neutral-600">
                                 <RiReactjsFill/>
                                 React JS
