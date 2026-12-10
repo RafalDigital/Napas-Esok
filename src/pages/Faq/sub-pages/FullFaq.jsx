@@ -100,7 +100,7 @@ export default function FullFaq() {
                 <span className="block text-xs w-fit px-3 py-1 font-plusJktSans font-bold border border-neutral-600 rounded-2xl mb-4">Frequently Asked Questions</span>
                 <h1 className="text-6xl/18 font-plusJktSans font-bold mb-4">Pertanyaan yang Sering Diajukan</h1>
                 <p className="text-lg text-center text-neutral-400 font-inter max-w-2xl">Temukan jawaban dari pertanyaan seputar Nafas Esok di sini.</p>
-                <div className="mt-6 w-1/2 flex items-center gap-4 py-4 px-5 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
+                <div className="mt-6 w-1/2 max-md:w-full flex items-center gap-4 py-4 px-5 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
                     <Search onClick={searchInput} className="cursor-pointer transition-all hover:text-neutral-500"/>
                     <input ref={inputRef} value={searchValue} onChange={(e) => {setSearchValue(e.target.value)}} className="w-full flex-1 border-0 outline-0 ring-0 focus:border-0 focus:outline-0 focus:ring-0" type="text" placeholder="Cari pertanyaan atau jawaban..." />
                     <button onClick={clearInput} className="cursor-pointer transition-all hover:text-neutral-500"><X/></button>
