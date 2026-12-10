@@ -33,9 +33,9 @@ export default function Footer() {
                         <div className="flex flex-col gap-3">
                             <h1 className="font-bold font-plusJktSans mb-1">Hubungi Kami</h1>
                             <a href="mailto:tiksmaicikal2@gmail.com" className="flex gap-1.5 items-center text-neutral-400 hover:text-neutral-300 text-sm font-inter md:hidden"><RiMailLine size={16}/> tiksmaicikal2@gmail.com</a>
-                            <a href="https://mail.google.com/mail/u/0/?fs=1&to=tiksmaicikal2@gmail.com&tf=cm" className="flex hidden md:flex gap-1.5 items-center text-neutral-400 hover:text-neutral-300 text-sm font-inter"><RiMailLine size={16}/> tiksmaicikal2@gmail.com</a>
-                            <a href="https://www.instagram.com/napasesok?gwpx=c2lsajBlbnViBmJ6" className="flex gap-1.5 items-center text-neutral-400 hover:text-neutral-300 text-sm font-inter"><RiInstagramLine size={16}/> @napasesok</a>
-                            <a href="https://t.me/alarm_hutan_01_bot" className="flex gap-1.5 items-center text-neutral-400 hover:text-neutral-300 text-sm font-inter"><RiTelegram2Line size={16}/> @alarm_hutan_01_bot</a>
+                            <a target="_blank" href="https://mail.google.com/mail/u/0/?fs=1&to=tiksmaicikal2@gmail.com&tf=cm" className="flex hidden md:flex gap-1.5 items-center text-neutral-400 hover:text-neutral-300 text-sm font-inter"><RiMailLine size={16}/> tiksmaicikal2@gmail.com</a>
+                            <a target="_blank" href="https://www.instagram.com/napasesok?gwpx=c2lsajBlbnViBmJ6" className="flex gap-1.5 items-center text-neutral-400 hover:text-neutral-300 text-sm font-inter"><RiInstagramLine size={16}/> @napasesok</a>
+                            <a target="_blank" href="https://t.me/alarm_hutan_01_bot" className="flex gap-1.5 items-center text-neutral-400 hover:text-neutral-300 text-sm font-inter"><RiTelegram2Line size={16}/> @alarm_hutan_01_bot</a>
                         </div>
                     </div>
                 </div>

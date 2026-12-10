@@ -105,7 +105,7 @@ export default function StoryTelling() {
         .to('.dead-dot', { attr: {r:400}},)
         .to('.story-glow-1', { opacity: 0 }, '<')
         .to('.story-glow-2', { opacity: 0 }, '<')
-        .fromTo('.smoke', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, stagger: 0.1 }, '<')
+        .fromTo('.smoke', { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 0.8, stagger: 0.1 }, '<')
         .fromTo('.step-asap', { opacity: 0, y: 30 }, { opacity: 1, y: 0 }, '<')
         .to({}, { duration: 1 })
 
@@ -165,8 +165,8 @@ export default function StoryTelling() {
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
             <div className="kalimantan-map relative w-[62vw] md:w-[50vw] lg:w-[36vw] max-w-[34rem] [&_svg]:h-auto">
               <KalimantanMap/>
-              <div className="smoke opacity-0 absolute -left-[20%] top-[20%] w-full aspect-square rounded-full bg-neutral-200/80 blur-[90px]"></div>
-              <div className="smoke opacity-0 absolute left-[20%] top-0 w-full aspect-square rounded-full bg-neutral-300/40 blur-[90px]"></div>
+              <div className="smoke opacity-0 absolute -left-[20%] top-[20%] w-full aspect-square rounded-full bg-neutral-600/80 blur-[90px]"></div>
+              <div className="smoke opacity-0 absolute left-[20%] top-0 w-full aspect-square rounded-full bg-neutral-600/40 blur-[90px]"></div>
               <div className="smoke opacity-0 absolute left-[30%] top-[0%] w-[90%] aspect-square rounded-full bg-neutral-400 blur-[90px]"></div>
             </div>
           </div>
