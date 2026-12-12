@@ -70,19 +70,19 @@ function HowWork() {
         <>
             <div className="w-full max-w-7xl mx-auto mt-20">
                 <h1 className="font-plusJktSans font-bold text-4xl mb-3">Bagaimana cara kerjanya?</h1>
-                <p className="font-inter text-lg/8 font-light text-neutral-400 max-w-3xl">Alur kerja simulasi deteksi kebakaran hutan sebagai berikut:</p>
+                <p className="font-inter text-lg/8 font-light text-neutral-400 max-w-3xl">Sistem kami tidk hanya bersifat reaktif menunggu api muncul, tetapi bekerja dengan konsep Preventif dan Responsif 3 Tingkat (Aman, Waspada, Bahaya):</p>
                 <div className="flex max-md:flex-col gap-6 mt-8">
                     <div className="p-6 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
-                        <p className="font-inter text-sm font-light text-neutral-400">STEP 1</p>
-                        <h1 className="font-plusJktSans font-bold text-xl mt-2">Masuk simulasi Arduino untuk cek potensi kebakaran</h1>
+                        <p className="font-inter text-sm font-light text-neutral-400">PERTAMA</p>
+                        <h1 className="font-plusJktSans font-bold text-xl mt-2">Deteksi Multi-Sensor: Kami meggabungkan sensor Kelembapan Tanah dan DHT22 untuk mendeteksi kekeringan lahan sejak dini, dipadukan dengan sensor Asap MQ-2 dan Infrared Flame Sensor untuk mendeteksi percikan api dalam hitungan milidetik.</h1>
                     </div>
                     <div className="p-6 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
-                        <p className="font-inter text-sm font-light text-neutral-400">STEP 2</p>
-                        <h1 className="font-plusJktSans font-bold text-xl mt-2">Simulasi Arduino mengaktifkan alarm suara otomatis</h1>
+                        <p className="font-inter text-sm font-light text-neutral-400">KEDUA</p>
+                        <h1 className="font-plusJktSans font-bold text-xl mt-2">Eksekusi Otomatis Lokal: Begitu kondisi bahaya terdeteksi, sistem langsung menyalakan alarm lokal (Buzzer, LED, LCD) sekaligus mengaktifkan Relay mesin pompa air secara otomatis tanpa menunggu perintah manusia.</h1>
                     </div>
                     <div className="p-6 bg-neutral-800/60 border border-neutral-700 rounded-lg text-white">
-                        <p className="font-inter text-sm font-light text-neutral-400">STEP 3</p>
-                        <h1 className="font-plusJktSans font-bold text-xl mt-2">Data dikirim ke bot Telegram sebagai notifikasi</h1>
+                        <p className="font-inter text-sm font-light text-neutral-400">KETIGA</p>
+                        <h1 className="font-plusJktSans font-bold text-xl mt-2">Kontrol Dua Arah & Keamanan Berlapis (Hybrid Access): Perangkat terhubung via Wi-Fi ke Bot Telegram dengan pembagian hak akses, masyarakat umum bisa memantau status hutan secara terbuka, sementara kendali tombol pompa air hanya dikunci untuk Admin Petugas Terdaftar.</h1>
                     </div>
                 </div>
             </div>
