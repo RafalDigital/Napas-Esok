@@ -15,7 +15,7 @@ export default function Footer() {
                     <div className="flex flex-col gap-3">
                         <h1 className="font-bold font-plusJktSans text-2xl mb-1">Napas Esok</h1>
                         <p className="text-neutral-400 text-sm font-inter">Memantau, memahami, dan mencegah karhutla, agar napas kita tidak lagi jadi risiko.</p>
-                        <span className="text-xs flex items-center gap-2 text-neutral-500 font-inter"> <Info size={12}/> Data Diupdate : 10/11/2026</span>
+                        {/* <span className="text-xs flex items-center gap-2 text-neutral-500 font-inter"> <Info size={12}/> Data Diupdate : 10/11/2026</span> */}
                     </div>
                     {/* Section 2 */}
                     <div className="flex flex-col md:items-center">
