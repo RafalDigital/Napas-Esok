@@ -34,6 +34,9 @@ export default function Faq() {
                         </div>
                         <span className="block text-xs w-fit px-3 py-1 font-plusJktSans font-bold border border-neutral-600 rounded-2xl mt-6 mb-4">Framework</span>
                         <div className="flex flex-wrap justify-center gap-6">
+                            <div className="px-6 py-3 bg-[#863BFF] flex gap-2 rounded-lg text-white">
+                                Vite
+                            </div>
                             <div className="px-6 py-3 bg-[#61DBFB] flex gap-2 rounded-lg text-neutral-600">
                                 <RiReactjsFill/>
                                 React JS
@@ -41,6 +44,18 @@ export default function Faq() {
                             <div className="px-6 py-3 bg-[#06B6D4] flex gap-2 rounded-lg">
                                 <RiTailwindCssFill/>
                                 Tailwind CSS
+                            </div>
+                        </div>
+                        <span className="block text-xs w-fit px-3 py-1 font-plusJktSans font-bold border border-neutral-600 rounded-2xl mt-6 mb-4">Library</span>
+                        <div className="flex flex-wrap justify-center gap-6">
+                            <div className="px-6 py-3 bg-[#0AE448] flex gap-2 rounded-lg text-neutral-950">
+                                GSAP
+                            </div>
+                            <div className="px-6 py-3 bg-[#1A2947] flex gap-2 rounded-lg text-white">
+                                Remix Icons
+                            </div>
+                            <div className="px-6 py-3 bg-[#F56565] flex gap-2 rounded-lg text-white">
+                                Lucide Icons
                             </div>
                         </div>
                     </div>
